@@ -1,0 +1,881 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<title>HI SWAP</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg-dark: #0B193C;
+    --bg-main: #0F214D;
+    --bg-card: #17306E;
+    --bg-card-hover: #1E3E8C;
+    --gold-main: #F0C75E;
+    --gold-bright: #FFE38F;
+    --text-white: #FFFFFF;
+    --text-ice: #DCE6FF;
+    --text-soft: #B4C7F5;
+    --border-subtle: rgba(240, 199, 94, 0.28);
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; -webkit-tap-highlight-color: transparent; }
+  body {
+    font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+    background: linear-gradient(180deg, var(--bg-dark) 0%, var(--bg-main) 100%);
+    color: var(--text-white);
+    min-height: 100vh;
+    padding: 12px 12px 28px;
+    max-width: 520px;
+    margin: 0 auto;
+    line-height: 1.45;
+  }
+  .phrase { display: inline-block; }
+
+  /* TOP BRAND HEADER */
+  .top-header {
+    background: linear-gradient(135deg, rgba(23,48,110,0.95), rgba(15,33,77,0.95));
+    border: 1.5px solid var(--gold-main);
+    border-radius: 14px;
+    padding: 12px 10px;
+    text-align: center;
+    margin-bottom: 12px;
+    box-shadow: 0 6px 18px rgba(0,0,0,0.35);
+  }
+  .brand-title {
+    font-size: 14.5px;
+    font-weight: 800;
+    color: var(--gold-bright);
+    letter-spacing: 0.6px;
+    margin-bottom: 4px;
+  }
+  .brand-pillars {
+    font-size: 12px;
+    font-weight: 600;
+    color: var(--text-ice);
+    letter-spacing: 0.3px;
+  }
+
+  /* HERO BANNER - HI HAVEN */
+  .hero-banner {
+    position: relative;
+    background: radial-gradient(circle at 50% 45%, #23479E 0%, #102454 75%, #0B193C 100%);
+    border: 1.5px solid var(--gold-main);
+    border-radius: 16px;
+    padding: 12px 10px 14px;
+    margin-bottom: 14px;
+    text-align: center;
+    cursor: pointer;
+    box-shadow: 0 8px 24px rgba(0,0,0,0.4);
+    transition: transform 0.15s ease;
+  }
+  .hero-banner:active { transform: scale(0.985); }
+  .hero-plaque {
+    display: inline-block;
+    background: linear-gradient(180deg, #1E3A8A, #0F214D);
+    border: 1.5px solid var(--gold-main);
+    border-radius: 10px;
+    padding: 5px 18px;
+    margin-bottom: 8px;
+    box-shadow: 0 3px 10px rgba(0,0,0,0.4);
+  }
+  .hero-plaque h1 {
+    font-size: 20px;
+    font-weight: 800;
+    color: var(--gold-bright);
+    letter-spacing: 0.8px;
+  }
+  .hero-svg-wrap {
+    width: 100%;
+    height: 118px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin: 2px 0 8px;
+  }
+  .hero-slogan {
+    font-size: 12.5px;
+    font-weight: 600;
+    color: var(--gold-bright);
+    line-height: 1.45;
+  }
+  .hero-tap-hint {
+    margin-top: 6px;
+    font-size: 11px;
+    color: var(--text-soft);
+  }
+
+  /* BREADCRUMB BAR */
+  .breadcrumb {
+    display: none;
+    align-items: center;
+    justify-content: space-between;
+    background: rgba(23, 48, 110, 0.9);
+    border: 1px solid var(--border-subtle);
+    border-radius: 12px;
+    padding: 9px 12px;
+    margin-bottom: 12px;
+    font-size: 13px;
+    font-weight: 600;
+    color: var(--gold-bright);
+  }
+  .btn-back {
+    background: rgba(240, 199, 94, 0.18);
+    border: 1px solid var(--gold-main);
+    color: var(--gold-bright);
+    border-radius: 8px;
+    padding: 4px 10px;
+    font-size: 12px;
+    font-weight: 700;
+    cursor: pointer;
+  }
+
+  /* 8-GRID 2x4 UNIFORM ARCHITECTURE */
+  .grid-8 {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 10px;
+  }
+  .tile-card {
+    background: linear-gradient(180deg, #1B377D 0%, #13285C 100%);
+    border-radius: 14px;
+    padding: 10px 8px 12px;
+    text-align: center;
+    cursor: pointer;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: space-between;
+    min-height: 186px;
+    box-shadow: 0 6px 16px rgba(0,0,0,0.32);
+    transition: transform 0.15s ease, background 0.15s ease;
+    border: 1.5px solid var(--tile-accent, var(--gold-main));
+  }
+  .tile-card:active { transform: scale(0.97); }
+  .tile-visual {
+    width: 100%;
+    height: 96px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin-bottom: 6px;
+  }
+  .tile-title {
+    font-size: 14px;
+    font-weight: 800;
+    color: var(--text-white);
+    letter-spacing: 0.4px;
+    margin-bottom: 4px;
+    line-height: 1.25;
+  }
+  .tile-sub {
+    font-size: 11.5px;
+    font-weight: 500;
+    color: var(--text-ice);
+    line-height: 1.35;
+  }
+
+  /* SUB-VIEWS & PANELS */
+  .view-panel { display: none; }
+  .view-panel.active { display: block; }
+
+  .section-box {
+    background: rgba(23, 48, 110, 0.92);
+    border: 1px solid var(--border-subtle);
+    border-radius: 14px;
+    padding: 14px;
+    margin-bottom: 12px;
+  }
+  .section-box h2 {
+    font-size: 16px;
+    font-weight: 800;
+    color: var(--gold-bright);
+    margin-bottom: 8px;
+  }
+  .section-box p, .section-box li {
+    font-size: 13.5px;
+    color: var(--text-ice);
+    line-height: 1.55;
+  }
+  .section-box ul { padding-left: 18px; margin-top: 6px; }
+  .section-box li { margin-bottom: 6px; }
+
+  .sub-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 9px;
+    margin-top: 10px;
+  }
+  .sub-tile {
+    background: rgba(15, 33, 77, 0.85);
+    border: 1px solid var(--sub-accent, rgba(240,199,94,0.4));
+    border-radius: 12px;
+    padding: 12px 8px;
+    text-align: center;
+    cursor: pointer;
+  }
+  .sub-tile:active { transform: scale(0.97); }
+  .sub-icon { font-size: 22px; margin-bottom: 5px; display: block; }
+  .sub-name { font-size: 13px; font-weight: 700; color: var(--text-white); line-height: 1.3; }
+  .sub-desc { font-size: 11px; color: var(--text-soft); margin-top: 3px; }
+
+  /* ACTION BUTTONS & INPUTS */
+  .btn-gold {
+    display: block;
+    width: 100%;
+    background: linear-gradient(135deg, #F0C75E, #D9A738);
+    color: #0B193C;
+    font-weight: 800;
+    font-size: 13.5px;
+    text-align: center;
+    text-decoration: none;
+    padding: 11px 14px;
+    border-radius: 10px;
+    border: none;
+    cursor: pointer;
+    margin-top: 10px;
+    box-shadow: 0 4px 12px rgba(240,199,94,0.3);
+  }
+  .btn-outline {
+    display: inline-block;
+    background: rgba(240,199,94,0.14);
+    border: 1px solid var(--gold-main);
+    color: var(--gold-bright);
+    font-size: 12.5px;
+    font-weight: 700;
+    padding: 8px 12px;
+    border-radius: 8px;
+    cursor: pointer;
+    margin-top: 8px;
+  }
+  .swap-rate-box {
+    background: rgba(11, 25, 60, 0.85);
+    border: 1px solid rgba(251, 191, 36, 0.45);
+    border-radius: 10px;
+    padding: 10px 12px;
+    margin: 10px 0;
+    font-weight: 700;
+    font-size: 13.5px;
+    color: var(--gold-bright);
+  }
+  .swap-rate-row { padding: 4px 0; border-bottom: 1px dashed rgba(255,255,255,0.12); }
+  .swap-rate-row:last-child { border-bottom: none; }
+
+  .wallet-addr {
+    background: #081330;
+    border: 1px solid rgba(240,199,94,0.35);
+    border-radius: 8px;
+    padding: 8px 10px;
+    font-size: 11.5px;
+    word-break: break-all;
+    color: var(--gold-bright);
+    margin-top: 8px;
+  }
+
+  .filter-bar {
+    display: flex;
+    gap: 6px;
+    margin: 8px 0;
+    flex-wrap: wrap;
+  }
+  .filter-input {
+    flex: 1;
+    min-width: 140px;
+    background: #0B193C;
+    border: 1px solid var(--border-subtle);
+    border-radius: 8px;
+    padding: 8px 10px;
+    color: #fff;
+    font-size: 12.5px;
+  }
+  .filter-select {
+    background: #0B193C;
+    border: 1px solid var(--border-subtle);
+    border-radius: 8px;
+    padding: 8px;
+    color: var(--gold-bright);
+    font-size: 12.5px;
+    font-weight: 700;
+  }
+
+  .booth-form input, .booth-form textarea, .booth-form select {
+    width: 100%;
+    background: #0B193C;
+    border: 1px solid var(--border-subtle);
+    border-radius: 8px;
+    padding: 9px 10px;
+    color: #fff;
+    font-size: 13px;
+    margin-top: 8px;
+    font-family: inherit;
+  }
+
+  .toast {
+    position: fixed;
+    bottom: 18px;
+    left: 50%;
+    transform: translateX(-50%);
+    background: #F0C75E;
+    color: #0B193C;
+    font-weight: 700;
+    font-size: 12.5px;
+    padding: 9px 16px;
+    border-radius: 20px;
+    box-shadow: 0 6px 20px rgba(0,0,0,0.45);
+    display: none;
+    z-index: 999;
+    max-width: 90%;
+    text-align: center;
+  }
+
+  /* SINGLE-LINE COPYRIGHT FOOTER */
+  footer {
+    margin-top: 20px;
+    padding-top: 12px;
+    border-top: 1px solid rgba(240, 199, 94, 0.22);
+    text-align: center;
+    font-size: 11.5px;
+    font-weight: 600;
+    color: var(--text-soft);
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+</style>
+</head>
+<body>
+
+  <!-- TOP HEADER -->
+  <header class="top-header">
+    <div class="brand-title notranslate">HI WORLD OPEN • HI HAVEN • HI CHAIN</div>
+    <div class="brand-pillars">
+      <span class="phrase">Creativity</span> • <span class="phrase">Sharp Action</span> • <span class="phrase">Rule-Compliant</span>
+    </div>
+  </header>
+
+  <!-- BREADCRUMB NAVIGATION -->
+  <div id="breadcrumb" class="breadcrumb">
+    <span id="crumb-label">Hi Haven</span>
+    <button class="btn-back" onclick="goHome()">← Back</button>
+  </div>
+
+  <!-- HOME VIEW: HERO BANNER + 8 UNIFORM 3D TILES -->
+  <main id="home-view" class="view-panel active">
+    
+    <!-- HERO COVER: HI HAVEN -->
+    <section class="hero-banner" onclick="openSatelliteHub()">
+      <div class="hero-plaque">
+        <h1 class="notranslate">Hi Haven</h1>
+      </div>
+      <div class="hero-svg-wrap">
+        <svg viewBox="0 0 360 120" width="100%" height="118">
+          <defs>
+            <linearGradient id="goldG" x1="0" y1="0" x2="1" y2="1">
+              <stop offset="0%" stop-color="#FFE38F"/>
+              <stop offset="100%" stop-color="#C8962E"/>
+            </linearGradient>
+            <linearGradient id="blueWall" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0%" stop-color="#2A56B8"/>
+              <stop offset="100%" stop-color="#132A63"/>
+            </linearGradient>
+            <linearGradient id="glassDome" x1="0" y1="0" x2="1" y2="1">
+              <stop offset="0%" stop-color="#7DD3FC" stop-opacity="0.85"/>
+              <stop offset="100%" stop-color="#1D4ED8" stop-opacity="0.65"/>
+            </linearGradient>
+          </defs>
+          <!-- Ground Base -->
+          <polygon points="180,114 335,72 180,30 25,72" fill="#173375" stroke="url(#goldG)" stroke-width="1.5"/>
+          <polygon points="180,108 320,72 180,36 40,72" fill="#0F2354" stroke="#38BDF8" stroke-width="0.7" opacity="0.8"/>
+          <!-- Left Wing Pavilion -->
+          <polygon points="85,78 125,66 125,46 85,58" fill="url(#blueWall)" stroke="url(#goldG)" stroke-width="1"/>
+          <polygon points="85,58 105,42 125,46" fill="url(#glassDome)" stroke="url(#goldG)" stroke-width="1"/>
+          <!-- Right Wing Pavilion -->
+          <polygon points="275,78 235,66 235,46 275,58" fill="url(#blueWall)" stroke="url(#goldG)" stroke-width="1"/>
+          <polygon points="275,58 255,42 235,46" fill="url(#glassDome)" stroke="url(#goldG)" stroke-width="1"/>
+          <!-- Golden Sky Bridges -->
+          <line x1="125" y1="56" x2="152" y2="50" stroke="url(#goldG)" stroke-width="3"/>
+          <line x1="235" y1="56" x2="208" y2="50" stroke="url(#goldG)" stroke-width="3"/>
+          <!-- Central Grand Sanctuary -->
+          <polygon points="150,74 180,84 210,74 210,38 180,48 150,38" fill="url(#blueWall)" stroke="url(#goldG)" stroke-width="1.3"/>
+          <path d="M150,38 Q180,8 210,38 Z" fill="url(#glassDome)" stroke="url(#goldG)" stroke-width="1.4"/>
+          <line x1="180" y1="14" x2="180" y2="6" stroke="#FFE38F" stroke-width="2"/>
+          <circle cx="180" cy="5" r="2.5" fill="#FFE38F"/>
+          <!-- Glowing Courtyard Fountain -->
+          <ellipse cx="180" cy="92" rx="22" ry="8" fill="#1E40AF" stroke="#7DD3FC" stroke-width="1.2"/>
+          <ellipse cx="180" cy="91" rx="10" ry="3.5" fill="#BAE6FD" opacity="0.85"/>
+        </svg>
+      </div>
+      <div class="hero-slogan">
+        <span class="phrase">Generous</span> • <span class="phrase">Trustworthy</span> • <span class="phrase">Honoring Guests</span><br>
+        — <span class="phrase">Beneficial</span> • <span class="phrase">Sustainable</span>
+      </div>
+      <div class="hero-tap-hint">Tap to explore Hi World Open & Ecosystem Satellites</div>
+    </section>
+
+    <!-- 8 UNIFORM 3D ARCHITECTURE TILES (2 COLUMNS x 4 ROWS) -->
+    <section class="grid-8">
+      
+      <!-- 1. PROTECTION (HI GUARD) -->
+      <div class="tile-card" style="--tile-accent:#34D399;" onclick="openGuard()">
+        <div class="tile-visual">
+          <svg viewBox="0 0 140 96" width="130" height="92">
+            <polygon points="70,90 126,68 70,46 14,68" fill="#0D2847" stroke="#34D399" stroke-width="1.2"/>
+            <!-- Fortress Building -->
+            <polygon points="36,64 70,78 70,34 36,20" fill="#133A63" stroke="#F0C75E" stroke-width="1.1"/>
+            <polygon points="104,64 70,78 70,34 104,20" fill="#0F2D4F" stroke="#F0C75E" stroke-width="1.1"/>
+            <polygon points="70,10 104,20 70,34 36,20" fill="#1E5B78" stroke="#34D399" stroke-width="1.2"/>
+            <!-- Glowing Entrance & Security Agent -->
+            <rect x="63" y="54" width="14" height="22" rx="2" fill="#34D399" opacity="0.35" stroke="#FFE38F" stroke-width="1"/>
+            <circle cx="70" cy="61" r="2.5" fill="#FFE38F"/>
+            <rect x="67.5" y="64" width="5" height="9" rx="1.5" fill="#FFFFFF"/>
+          </svg>
+        </div>
+        <div class="tile-title">PROTECTION</div>
+        <div class="tile-sub"><span class="phrase">Diamond Fortress</span> • <span class="phrase">Secure</span></div>
+      </div>
+
+      <!-- 2. HI SWAP -->
+      <div class="tile-card" style="--tile-accent:#F0C75E;" onclick="openHiSwapHub()">
+        <div class="tile-visual">
+          <svg viewBox="0 0 140 96" width="130" height="92">
+            <polygon points="70,90 126,68 70,46 14,68" fill="#1B2A59" stroke="#F0C75E" stroke-width="1.2"/>
+            <!-- Crimson & Gold Exchange Hub -->
+            <polygon points="34,64 70,78 70,38 34,24" fill="#7F1D1D" stroke="#F0C75E" stroke-width="1.2"/>
+            <polygon points="106,64 70,78 70,38 106,24" fill="#991B1B" stroke="#F0C75E" stroke-width="1.2"/>
+            <path d="M34,24 Q70,4 106,24 L70,38 Z" fill="#B91C1C" stroke="#FFE38F" stroke-width="1.3"/>
+            <!-- Stylized Nhân House Emblem -->
+            <path d="M70,45 L62,56 M70,45 L78,56 M66,51 L74,51" stroke="#FFFFFF" stroke-width="2.4" stroke-linecap="round"/>
+          </svg>
+        </div>
+        <div class="tile-title notranslate">HI SWAP</div>
+        <div class="tile-sub"><span class="phrase">Autonomous P2P</span> • <span class="phrase">Free & Guaranteed</span></div>
+      </div>
+
+      <!-- 3. HI VAULT (3-COMPARTMENT HOUSE) -->
+      <div class="tile-card" style="--tile-accent:#FBBF24;" onclick="openVault()">
+        <div class="tile-visual">
+          <svg viewBox="0 0 140 96" width="130" height="92">
+            <polygon points="70,90 130,68 70,46 10,68" fill="#172B5E" stroke="#FBBF24" stroke-width="1.2"/>
+            <!-- 3-Bay Classical Treasury Building -->
+            <rect x="24" y="34" width="92" height="36" rx="3" fill="#1E3A8A" stroke="#FBBF24" stroke-width="1.3"/>
+            <polygon points="20,34 70,14 120,34" fill="#2548A8" stroke="#FFE38F" stroke-width="1.3"/>
+            <!-- Bay 1: Gold Bars -->
+            <rect x="29" y="42" width="24" height="24" rx="2" fill="#0F214D" stroke="#FBBF24" stroke-width="1"/>
+            <polygon points="34,60 40,60 39,55 35,55" fill="#FBBF24"/>
+            <polygon points="41,60 47,60 46,55 42,55" fill="#FFE38F"/>
+            <polygon points="37,54 43,54 42,49 38,49" fill="#F59E0B"/>
+            <!-- Bay 2: Currency & Coins -->
+            <rect x="58" y="42" width="24" height="24" rx="2" fill="#0F214D" stroke="#FBBF24" stroke-width="1"/>
+            <circle cx="70" cy="54" r="6.5" fill="#FBBF24" stroke="#FFF" stroke-width="0.8"/>
+            <text x="70" y="57" font-size="8" font-weight="800" fill="#0B193C" text-anchor="middle">$</text>
+            <!-- Bay 3: Exchange Counter -->
+            <rect x="87" y="42" width="24" height="24" rx="2" fill="#0F214D" stroke="#FBBF24" stroke-width="1"/>
+            <path d="M93,51 L105,51 M102,48 L105,51 L102,54 M105,58 L93,58 M96,55 L93,58 L96,61" stroke="#34D399" stroke-width="1.5" stroke-linecap="round"/>
+          </svg>
+        </div>
+        <div class="tile-title notranslate">HI VAULT</div>
+        <div class="tile-sub"><span class="phrase">Safe Vault</span> • <span class="phrase">Daily Spend</span> • <span class="phrase">Exchange</span></div>
+      </div>
+
+      <!-- 4. VOLUNTARY PLAZA -->
+      <div class="tile-card" style="--tile-accent:#FB7185;" onclick="openCategory('voluntary')">
+        <div class="tile-visual">
+          <svg viewBox="0 0 140 96" width="130" height="92">
+            <polygon points="70,90 126,68 70,46 14,68" fill="#1C2859" stroke="#FB7185" stroke-width="1.2"/>
+            <!-- Garden Pavilion -->
+            <polygon points="38,62 70,76 70,40 38,26" fill="#233B7A" stroke="#FB7185" stroke-width="1.1"/>
+            <polygon points="102,62 70,76 70,40 102,26" fill="#1B3066" stroke="#FB7185" stroke-width="1.1"/>
+            <polygon points="70,12 104,26 70,40 36,26" fill="#9F1239" stroke="#FFE38F" stroke-width="1.2"/>
+            <!-- Gift Box & Heart -->
+            <rect x="61" y="52" width="18" height="16" rx="2" fill="#FB7185" stroke="#FFE38F" stroke-width="1"/>
+            <line x1="70" y1="52" x2="70" y2="68" stroke="#FFE38F" stroke-width="2"/>
+            <line x1="61" y1="60" x2="79" y2="60" stroke="#FFE38F" stroke-width="2"/>
+          </svg>
+        </div>
+        <div class="tile-title"><span class="phrase">VOLUNTARY</span> <span class="phrase">PLAZA</span></div>
+        <div class="tile-sub"><span class="phrase">0 USD Giving</span> • <span class="phrase">Pay by Heart</span> • <span class="phrase">Gifts</span></div>
+      </div>
+
+      <!-- 5. TALK BOX -->
+      <div class="tile-card" style="--tile-accent:#38BDF8;" onclick="openTalkBox()">
+        <div class="tile-visual">
+          <svg viewBox="0 0 140 96" width="130" height="92">
+            <polygon points="70,90 126,68 70,46 14,68" fill="#122B5E" stroke="#38BDF8" stroke-width="1.2"/>
+            <!-- Multi-Tier Communication Tower -->
+            <polygon points="46,66 70,76 70,28 46,18" fill="#1D4ED8" stroke="#38BDF8" stroke-width="1.1"/>
+            <polygon points="94,66 70,76 70,28 94,18" fill="#1E40AF" stroke="#38BDF8" stroke-width="1.1"/>
+            <polygon points="70,8 94,18 70,28 46,18" fill="#38BDF8" stroke="#FFFFFF" stroke-width="1"/>
+            <!-- Glowing Chat Bubbles -->
+            <rect x="55" y="36" width="30" height="14" rx="5" fill="#0F214D" stroke="#FFE38F" stroke-width="1.1"/>
+            <circle cx="64" cy="43" r="1.8" fill="#38BDF8"/>
+            <circle cx="70" cy="43" r="1.8" fill="#FFE38F"/>
+            <circle cx="76" cy="43" r="1.8" fill="#34D399"/>
+          </svg>
+        </div>
+        <div class="tile-title notranslate">TALK BOX</div>
+        <div class="tile-sub"><span class="phrase">Tiered Connection</span> • <span class="phrase">THX Access</span></div>
+      </div>
+
+      <!-- 6. BENEFIT PLAZA -->
+      <div class="tile-card" style="--tile-accent:#FB923C;" onclick="openCategory('benefit')">
+        <div class="tile-visual">
+          <svg viewBox="0 0 140 96" width="130" height="92">
+            <polygon points="70,90 126,68 70,46 14,68" fill="#1A2B5C" stroke="#FB923C" stroke-width="1.2"/>
+            <!-- Two-Tier Commercial Arcade -->
+            <polygon points="34,66 70,80 70,46 34,32" fill="#1E3A8A" stroke="#FB923C" stroke-width="1.1"/>
+            <polygon points="106,66 70,80 70,46 106,32" fill="#172E6E" stroke="#FB923C" stroke-width="1.1"/>
+            <polygon points="48,38 70,46 92,38 92,20 70,28 48,20" fill="#B45309" stroke="#FFE38F" stroke-width="1.1"/>
+            <polygon points="70,10 92,20 70,28 48,20" fill="#F59E0B" stroke="#FFE38F" stroke-width="1.1"/>
+          </svg>
+        </div>
+        <div class="tile-title"><span class="phrase">BENEFIT</span> <span class="phrase">PLAZA</span></div>
+        <div class="tile-sub"><span class="phrase">Refined Daily Value</span> • <span class="phrase">Major Ventures</span></div>
+      </div>
+
+      <!-- 7. LIFE & LAB -->
+      <div class="tile-card" style="--tile-accent:#A78BFA;" onclick="openCategory('lifelab')">
+        <div class="tile-visual">
+          <svg viewBox="0 0 140 96" width="130" height="92">
+            <polygon points="70,90 126,68 70,46 14,68" fill="#1B2559" stroke="#A78BFA" stroke-width="1.2"/>
+            <!-- Innovation & Healing Complex -->
+            <polygon points="36,64 70,78 70,38 36,24" fill="#312E81" stroke="#A78BFA" stroke-width="1.1"/>
+            <polygon points="104,64 70,78 70,38 104,24" fill="#1E1B4B" stroke="#A78BFA" stroke-width="1.1"/>
+            <path d="M36,24 Q70,6 104,24 L70,38 Z" fill="#6D28D9" stroke="#FFE38F" stroke-width="1.2"/>
+            <circle cx="70" cy="52" r="7" fill="none" stroke="#FFE38F" stroke-width="1.4"/>
+            <circle cx="70" cy="52" r="2.5" fill="#A78BFA"/>
+          </svg>
+        </div>
+        <div class="tile-title notranslate">LIFE & LAB</div>
+        <div class="tile-sub"><span class="phrase">Teams</span> • <span class="phrase">Healing</span> • <span class="phrase">30-Sec Books</span></div>
+      </div>
+
+      <!-- 8. PREMIER VIP HALLS -->
+      <div class="tile-card" style="--tile-accent:#FDE68A;" onclick="openCategory('vip')">
+        <div class="tile-visual">
+          <svg viewBox="0 0 140 96" width="130" height="92">
+            <polygon points="70,90 126,68 70,46 14,68" fill="#1D2654" stroke="#FDE68A" stroke-width="1.3"/>
+            <!-- Royal VIP Villa -->
+            <polygon points="34,64 70,78 70,36 34,22" fill="#1E3A8A" stroke="#FDE68A" stroke-width="1.3"/>
+            <polygon points="106,64 70,78 70,36 106,22" fill="#172554" stroke="#FDE68A" stroke-width="1.3"/>
+            <polygon points="70,8 108,22 70,36 32,22" fill="#D97706" stroke="#FFE38F" stroke-width="1.4"/>
+            <!-- Golden Crown Accent -->
+            <polygon points="62,22 65,15 70,20 75,15 78,22" fill="#FFE38F"/>
+          </svg>
+        </div>
+        <div class="tile-title"><span class="phrase">PREMIER</span> <span class="phrase">VIP HALLS</span></div>
+        <div class="tile-sub"><span class="phrase">1/1 Editions</span> • <span class="phrase">E2EE Private</span> • <span class="phrase">Fine Art</span></div>
+      </div>
+
+    </section>
+  </main>
+
+  <!-- DYNAMIC SUB-VIEW CONTAINER -->
+  <section id="sub-view" class="view-panel"></section>
+
+  <!-- TOAST NOTIFICATION -->
+  <div id="toast" class="toast"></div>
+
+  <!-- SINGLE-LINE COPYRIGHT FOOTER -->
+  <footer class="notranslate">Copyright by Hi WO | Written by Hi AI & Hi DO</footer>
+
+<script>
+  const SATELLITES = [
+    { name: "Hi Chain", icon: "⛓️", desc: "Core infrastructure distilling the finest essence with immutable timestamps and zero-custody architecture." },
+    { name: "Hi Swap", icon: "🏛️", desc: "Autonomous P2P exchange plaza connecting Voluntary Giving, Refined Value, and Premier VIP Halls." },
+    { name: "Hi Books", icon: "📖", desc: "30-Second Quick Books sparking independent IQ & EQ thinking alongside 1/1 and 7,777 digital editions." },
+    { name: "Hi Media Portal", icon: "🌐", desc: "Official global communication gateway linking directly with Suhiwo — Hi World! (superhiworld.blogspot.com)." },
+    { name: "Hi Lab", icon: "🔬", desc: "Creative research studio incubating practical innovations and agentic workflows." },
+    { name: "Hi Vault", icon: "🔐", desc: "Dual-compartment self-custody wallet: 1-Signature daily spending & 3-Signature safe vault." },
+    { name: "Hi Support", icon: "🕊️", desc: "Community care, emotional healing audio, and instant regional emergency assistance." },
+    { name: "Hi Point", icon: "📍", desc: "Local trusted hosts and 15 km neighborhood exchange circles worldwide." },
+    { name: "Hi News", icon: "📡", desc: "Live satellite updates, global song trends, and ecosystem milestones." }
+  ];
+
+  const CATEGORIES = {
+    voluntary: {
+      title: "VOLUNTARY PLAZA",
+      accent: "#FB7185",
+      items: [
+        { name: "0 USD Giving", icon: "🎁", desc: "Pure generosity & community sharing", items: ["Household Essentials #001", "Learning Tools #002", "Organic Seeds & Plants #003"] },
+        { name: "Pay by Heart", icon: "💛", desc: "Receive as needed, give from the heart (1 / 5 / 68 / >68)", items: ["Artisan Tea & Herbs #001", "Handmade Keepsakes #002"] },
+        { name: "Children's Gifts", icon: "🧸", desc: "Books, toys & creative kits for kids", items: ["Illustrated Storybooks #001", "Wooden Puzzles #002"] },
+        { name: "Noble Gifts", icon: "👑", desc: "Honoring elders, mentors & distinguished guests", items: ["Heritage Silk Scarf #001", "Aged Highland Tea #002"] }
+      ]
+    },
+    benefit: {
+      title: "BENEFIT PLAZA",
+      accent: "#FB923C",
+      items: [
+        { name: "Refined Daily Value", icon: "✨", desc: "Delicate services, heritage recipes, artisan crafts & 30-Second Quick Books", items: ["Soothing Storytelling & Lullabies #001", "Traditional Family Recipes #002", "Hand-Embroidered Heritage Art #003", "30-Second Quick Books Collection #004"] },
+        { name: "Major Ventures", icon: "🏢", desc: "Large-scale resource partnerships & regional distribution", items: ["Regional Hi Point Hub Partnership #001", "Sustainable Supply Alliance #002"] }
+      ]
+    },
+    lifelab: {
+      title: "LIFE & LAB",
+      accent: "#A78BFA",
+      items: [
+        { name: "Hi Work — Team Builder", icon: "🤝", desc: "Find and form action teams with transparent rewards", items: ["Creative Content Squad #001", "Local Hi Point Onboarding Team #002"] },
+        { name: "Hi Care — Healing & Peace", icon: "🌿", desc: "Sleep storytelling, calming music & emergency lifelines", items: ["Deep Rest Audio Sanctuary #001", "Emergency Helplines (VN: 111 / 1900 1267 / 115) #002"] },
+        { name: "Hi Lab & Keep", icon: "📚", desc: "30-Second Quick Books research & digital legacy inheritance", items: ["30-Second Quick Books Lab #001", "Digital Heritage & Legacy Vault #002"] }
+      ]
+    },
+    vip: {
+      title: "PREMIER VIP HALLS",
+      accent: "#FDE68A",
+      items: [
+        { name: "VIP Exclusive Hall", icon: "💎", desc: "1/1 Unique Masterpieces & 7,777 Limited Editions", items: ["1/1 Genesis Sovereign Artifact #001", "7,777 Collector Edition #002"] },
+        { name: "Private E2EE Hall", icon: "🔒", desc: "End-to-end encrypted private rooms leaving zero central trace", items: ["Stewards Private Chamber #001", "Direct Peer Negotiation Room #002"] },
+        { name: "High-Value Fine Art Hall", icon: "🖼️", desc: "Curated fine paintings, sculptures & rare collectibles", items: ["Royal Lacquer Masterpiece #001"] },
+        { name: "Expansion Hall", icon: "🚀", desc: "Custom exhibition spaces for emerging ecosystem initiatives", items: ["Global Cultural Exchange Pavilion #001"] }
+      ]
+    }
+  };
+
+  function showToast(msg) {
+    const t = document.getElementById("toast");
+    t.textContent = msg;
+    t.style.display = "block";
+    clearTimeout(window._toastTimer);
+    window._toastTimer = setTimeout(() => { t.style.display = "none"; }, 2600);
+  }
+
+  function setView(html, crumbText) {
+    document.getElementById("home-view").classList.remove("active");
+    const sub = document.getElementById("sub-view");
+    sub.innerHTML = html;
+    sub.classList.add("active");
+    document.getElementById("breadcrumb").style.display = "flex";
+    document.getElementById("crumb-label").textContent = crumbText;
+    window.scrollTo({ top: 0, behavior: "smooth" });
+  }
+
+  function goHome() {
+    document.getElementById("sub-view").classList.remove("active");
+    document.getElementById("home-view").classList.add("active");
+    document.getElementById("breadcrumb").style.display = "none";
+    window.scrollTo({ top: 0, behavior: "smooth" });
+  }
+
+  function openSatelliteHub() {
+    let satHtml = SATELLITES.map((s, idx) => `
+      <div class="sub-tile" style="--sub-accent:#F0C75E;" onclick="openSatelliteDetail(${idx})">
+        <span class="sub-icon">${s.icon}</span>
+        <div class="sub-name notranslate">${s.name}</div>
+        <div class="sub-desc">Tap for updates</div>
+      </div>
+    `).join("");
+
+    setView(`
+      <div class="section-box">
+        <h2 class="notranslate">Hi World Open — Hi WO</h2>
+        <p style="font-style:italic; color:#FFE38F; margin-bottom:8px;">
+          Creating Hi Chain by distilling the finest essence, opening up a land of kindness.<br>
+          Hi App — the ideal home to connect, exchange, enjoy life, and act with precision like elite agents: sharp, in control, and free.<br>
+          <strong>Creativity – Practical Action – In Harmony with the Rules.</strong>
+        </p>
+      </div>
+      <div class="section-box">
+        <h2>Ecosystem Satellites</h2>
+        <div class="sub-grid">${satHtml}</div>
+      </div>
+    `, "Hi Haven • Overview");
+  }
+
+  function openSatelliteDetail(idx) {
+    const s = SATELLITES[idx];
+    setView(`
+      <div class="section-box">
+        <h2>${s.icon} ${s.name}</h2>
+        <p>${s.desc}</p>
+        <div style="margin-top:12px; padding:10px; background:#0B193C; border-radius:8px; border:1px solid rgba(240,199,94,0.3);">
+          <strong style="color:#FFE38F; font-size:12.5px;">Satellite Status:</strong>
+          <p style="font-size:12.5px; margin-top:4px;">Active & synchronized with Hi Haven. Ready for Hi Chain mainnet integration.</p>
+        </div>
+        <button class="btn-outline" onclick="openSatelliteHub()">← Back to Satellites</button>
+      </div>
+    `, "Hi Haven > " + s.name);
+  }
+
+  function openGuard() {
+    setView(`
+      <div class="section-box" style="border-color:#34D399;">
+        <h2 style="color:#34D399;">🛡️ HI GUARD • DIAMOND FORTRESS</h2>
+        <ul>
+          <li><strong>Self-Custody Assets:</strong> Members keep 100% of their assets in their own private wallets.</li>
+          <li><strong>Confidential Information:</strong> All private communications and exchanges are strictly protected.</li>
+          <li><strong>Zero Gain for Attackers:</strong> Super-intelligent AI hackers do not hack here because there is zero centralized gain to take.</li>
+          <li><strong>Kindred Guardians:</strong> Even black-hat hackers, upon visiting <strong>Hi Haven</strong>, come to love this prosperous land and stay to help protect it.</li>
+        </ul>
+      </div>
+    `, "Protection • Hi Guard");
+  }
+
+  function openHiSwapHub() {
+    setView(`
+      <div class="section-box">
+        <h2 class="notranslate">HI SWAP • P2P EXCHANGE HUB</h2>
+        <p>Autonomous, free, and guaranteed peer-to-peer exchange across Voluntary Plaza, Benefit Plaza, and Premier VIP Halls.</p>
+        
+        <a href="https://superhiworld.blogspot.com" target="_blank" rel="noopener" class="btn-gold">
+          🌐 Connect to Suhiwo — Hi World! Blog
+        </a>
+
+        <div style="margin-top:14px;">
+          <strong style="color:#FFE38F; font-size:13px;">📍 Local Hi Point Radius Filter (15 km)</strong>
+          <div class="filter-bar">
+            <input type="text" id="hipoint-center" class="filter-input" placeholder="Enter Hi Point / City center...">
+            <select id="hipoint-radius" class="filter-select">
+              <option value="5">5 km</option>
+              <option value="15" selected>15 km</option>
+              <option value="30">30 km</option>
+              <option value="global">Global</option>
+            </select>
+          </div>
+          <button class="btn-outline" onclick="applyRadiusFilter()">Find Nearby Exchanges</button>
+        </div>
+      </div>
+
+      <div class="section-box">
+        <h2>Exhibition Booth Registration</h2>
+        <p style="color:#FFE38F; font-weight:600; margin-bottom:6px;">Affirming prestige — Showcase your very best.</p>
+        <div class="booth-form">
+          <input type="text" id="booth-name" placeholder="Booth or Product Title...">
+          <select id="booth-zone">
+            <option>Voluntary Plaza</option>
+            <option>Benefit Plaza — Refined Daily Value</option>
+            <option>Benefit Plaza — Major Ventures</option>
+            <option>Premier VIP Halls</option>
+          </select>
+          <textarea id="booth-desc" rows="3" placeholder="Detailed description & 30-second video highlight..."></textarea>
+          <button class="btn-gold" onclick="registerBooth()">Open Exhibition Room</button>
+        </div>
+      </div>
+    `, "HI SWAP Hub");
+  }
+
+  function applyRadiusFilter() {
+    const center = document.getElementById("hipoint-center").value.trim() || "Current Hi Point";
+    const rad = document.getElementById("hipoint-radius").value;
+    showToast("Showing active Hi Booths within " + rad + (rad === "global" ? "" : " km") + " of " + center);
+  }
+
+  function registerBooth() {
+    const name = document.getElementById("booth-name").value.trim();
+    if (!name) { showToast("Please enter your booth or product name."); return; }
+    showToast("Congratulations Owner! '" + name + "' is registered. Showcase your very best!");
+  }
+
+  function openVault() {
+    setView(`
+      <div class="section-box" style="border-color:#FBBF24;">
+        <h2 style="color:#FBBF24;">🏛️ HI VAULT • ASSET MANAGEMENT</h2>
+        <ul>
+          <li><strong>Daily Spending:</strong> 1-Signature instant transactions.</li>
+          <li><strong>Safe Vault:</strong> 3-Signature deep protection for major assets & 1/1 editions.</li>
+        </ul>
+
+        <div class="swap-rate-box">
+          <div class="swap-rate-row notranslate">USD => THX</div>
+          <div class="swap-rate-row notranslate">SOL => THX</div>
+          <div class="swap-rate-row notranslate">VISA / MASTERCARD => THX</div>
+        </div>
+
+        <div style="margin-top:10px;">
+          <strong style="font-size:12.5px; color:#FFE38F;">Official SuperTHX (THX) Solana Address:</strong>
+          <div class="wallet-addr notranslate" id="thx-addr">3A1hvnpgduVNVEyRurShUnZHLjpC8yqAButbtEJ3R5ow</div>
+          <button class="btn-outline" onclick="copyWallet()">📋 Copy SuperTHX Address</button>
+        </div>
+      </div>
+    `, "Hi Vault • Asset Management");
+  }
+
+  function copyWallet() {
+    const addr = document.getElementById("thx-addr").textContent;
+    if (navigator.clipboard) { navigator.clipboard.writeText(addr); }
+    showToast("Copied Official SuperTHX Address!");
+  }
+
+  function openTalkBox() {
+    const tiers = [
+      { tier: "THX Tier", req: "Requires starter THX balance in wallet", desc: "Open community square for greetings & local connections." },
+      { tier: "JOY Tier", req: "Requires JOY-level THX holding in wallet", desc: "Practical experience sharing, travel spots & group activities." },
+      { tier: "RICH Tier", req: "Requires RICH-level THX holding in wallet", desc: "Creator & Hi Booth owner collaboration lounge." },
+      { tier: "GEN Tier", req: "Requires GEN-level THX holding in wallet", desc: "Stewards & Elite Agents summit for long-term ecosystem strategy." }
+    ];
+    let html = tiers.map(t => `
+      <div class="sub-tile" style="--sub-accent:#38BDF8; text-align:left; padding:11px;" onclick="showToast('Verifying wallet THX balance for ${t.tier}...')">
+        <div class="sub-name" style="color:#38BDF8;">💬 ${t.tier}</div>
+        <div class="sub-desc" style="color:#FFE38F; font-weight:600;">${t.req}</div>
+        <div class="sub-desc" style="margin-top:4px;">${t.desc}</div>
+      </div>
+    `).join("");
+
+    setView(`
+      <div class="section-box" style="border-color:#38BDF8;">
+        <h2 style="color:#38BDF8;">💬 TALK BOX • TIERED CHAT</h2>
+        <p style="margin-bottom:8px;"><strong>Access Rule:</strong> Your self-custody wallet must hold the required <strong>THX</strong> threshold to enter each conversation tier.</p>
+        <div style="display:grid; gap:9px;">${html}</div>
+      </div>
+    `, "Talk Box • Tiered Chat");
+  }
+
+  function openCategory(key) {
+    const cat = CATEGORIES[key];
+    let gridHtml = cat.items.map((item, idx) => `
+      <div class="sub-tile" style="--sub-accent:${cat.accent};" onclick="openSubLine('${key}', ${idx})">
+        <span class="sub-icon">${item.icon}</span>
+        <div class="sub-name">${item.name}</div>
+        <div class="sub-desc">${item.desc}</div>
+      </div>
+    `).join("");
+
+    setView(`
+      <div class="section-box" style="border-color:${cat.accent};">
+        <h2 style="color:${cat.accent};">${cat.title}</h2>
+        <div class="sub-grid">${gridHtml}</div>
+      </div>
+    `, cat.title);
+  }
+
+  function openSubLine(catKey, itemIdx) {
+    const cat = CATEGORIES[catKey];
+    const sub = cat.items[itemIdx];
+    let boothsHtml = sub.items.map(b => `
+      <div class="sub-tile" style="--sub-accent:${cat.accent};" onclick="openBoothDetail('${catKey}', ${itemIdx}, '${b.replace(/'/g, "\\'")}')">
+        <span class="sub-icon">${sub.icon}</span>
+        <div class="sub-name">${b}</div>
+        <div class="sub-desc">30-Second Showcase</div>
+      </div>
+    `).join("");
+
+    setView(`
+      <div class="section-box" style="border-color:${cat.accent};">
+        <h2 style="color:${cat.accent};">${sub.icon} ${sub.name}</h2>
+        <p>${sub.desc}</p>
+        <div class="sub-grid">${boothsHtml}</div>
+        <button class="btn-gold" onclick="openHiSwapHub()">Open Exhibition Room</button>
+        <button class="btn-outline" onclick="openCategory('${catKey}')">← Back to ${cat.title}</button>
+      </div>
+    `, cat.title + " > " + sub.name);
+  }
+
+  function openBoothDetail(catKey, itemIdx, boothName) {
+    const cat = CATEGORIES[catKey];
+    setView(`
+      <div class="section-box" style="border-color:${cat.accent};">
+        <h2 style="color:${cat.accent};">${boothName}</h2>
+        <p style="color:#FFE38F; font-weight:600; margin-bottom:8px;">Affirming prestige — Showcase your very best.</p>
+        <div style="background:#081330; border:1px solid rgba(240,199,94,0.35); border-radius:10px; padding:18px; text-align:center; margin-bottom:10px;">
+          <div style="font-size:28px; margin-bottom:4px;">🎬</div>
+          <div style="font-size:13px; font-weight:700; color:#FFE38F;">30-Second Showcase Video & Authentic Details</div>
+          <div style="font-size:11.5px; color:#B4C7F5; margin-top:3px;">Direct Peer-to-Peer • Zero Central Custody</div>
+        </div>
+        <button class="btn-gold" onclick="showToast('Connecting directly with Booth Owner via Hi Vault...')">Connect & Exchange (P2P)</button>
+        <button class="btn-outline" onclick="openSubLine('${catKey}', ${itemIdx})">← Back to List</button>
+      </div>
+    `, boothName);
+  }
+</script>
+</body>
+</html>
